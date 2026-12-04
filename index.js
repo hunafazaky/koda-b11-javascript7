@@ -8,14 +8,18 @@ const callName = function(name, time) {
     }, time);
   })
 }
-callName("John", 1500)
-.then((data) => {
-  console.log(data)
-  return callName("Ed", 2000)
-}).then((data) => {
-  console.log(data)
-  return callName("Jane", 500)
-}).then((data) => console.log(data))
-.catch((err) => {
+
+async function main() {
+  const john = await callName("John", 1500)
+  console.log(john)
+  const ed = await callName("Ed", 2000)
+  console.log(ed)
+  const jane = await callName("Jane", 500)
+  console.log(jane)
+}
+
+try {
+  await main()
+} catch (err) {
   console.log(err)
-})
+}
